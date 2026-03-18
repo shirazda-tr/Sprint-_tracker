@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08141a">
+  <title>shiraz's_smart_sprint_tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="card">
+      <header class="hero">
+        <div class="hero-logo hero-wordmark" aria-label="eToro logo">eToro</div>
+        <h1>
+          <span class="hero-title">Quick SG sprint number tracker</span>
+          <span class="hero-byline">by Shiraz David</span>
+        </h1>
+      </header>
+
+      <section class="picker-panel" aria-label="Sprint date picker">
+        <p class="picker-description">Select any date and instantly get the sprint number and its exact date range.</p>
+        <input id="selected-date" name="selected-date" type="date" aria-label="Choose a date">
+      </section>
+
+      <section class="result-panel" aria-live="polite">
+        <p class="result-label">Sprint</p>
+        <p id="sprint-number" class="result-number">-</p>
+        <p id="sprint-range" class="result-range">Select a date to calculate the sprint.</p>
+      </section>
+
+      <section class="picker-panel sprint-select-panel" aria-label="Sprint number picker">
+        <p class="picker-description">Choose a sprint in order to see it's exactly dates range.</p>
+        <label class="field-group" for="sprint-select">
+          <span>Sprint number</span>
+          <select id="sprint-select" name="sprint-select" aria-label="Choose a sprint number"></select>
+        </label>
+      </section>
+
+      <section class="export-panel" aria-label="Sprint range export">
+        <p class="picker-description">Choose a date range to export all overlapping sprints as a CSV file.</p>
+
+        <div class="date-range-grid">
+          <label class="field-group" for="range-start-date">
+            <span>Start date</span>
+            <input id="range-start-date" name="range-start-date" type="date" aria-label="Choose export start date">
+          </label>
+
+          <label class="field-group" for="range-end-date">
+            <span>End date</span>
+            <input id="range-end-date" name="range-end-date" type="date" aria-label="Choose export end date">
+          </label>
+        </div>
+
+        <button id="export-csv" class="export-button" type="button">Export CSV</button>
+        <p id="export-status" class="export-status" aria-live="polite">Pick a range to download sprint numbers and date ranges.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
